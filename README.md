@@ -22,28 +22,27 @@ Developed an interactive Power BI dashboard to monitor firmware validation activ
 
 <div align="left">
   
-- What is the overall Return Material Authorization (RMA) rate in the field?
-- Which manufacturing cohorts (based on production period) have the highest and lowest RMA rates?
-- When do RMAs occur most frequently by month and work week?
-- How does the cumulative RMA rate change as each quarterly manufacturing cohort ages?
-- Which manufacturing cohorts and time periods exhibit the highest cumulative RMA rates?
-- How do cumulative RMA rates vary across aging intervals for each manufacturing cohort?
-- Which product categories contribute the most failures?
-- What are the most common failure modes reported by customers?
+• What is the overall status of firmware validation activities?
+• How is validation progressing across Engineering Builds (EB) and Internal Builds (IB)?
+• Which firmware versions have received the highest validation coverage?
+• What are the most common outstanding bug categories identified during validation?
+• How do validation records vary by developer?
+• How do validation records vary by assigned QA engineer?
+
 </div>
 
 ---
 
 ## 4. Data Preparation
 
-| **Step** | **Description** |
-|-----------|-----------------|
-| **Data Sources** | Combined two Field Quality RMA and manufacturing data sources into a single dataset using **Power Query**. |
-| **Data Cleaning** | Used **Power Query** and **Excel formulas** to remove duplicates, correct data types, handle missing values, and clean and standardize text fields. |
-| **Text Extraction** | Extracted serial numbers and other relevant information from semi-structured notes using **Power Query** and **Excel formulas**. |
-| **Data Standardization** | Developed custom **Spelling Correction** and **Failure Mapping** tables to correct spelling variations, standardize inconsistent issue descriptions, and classify failures into standardized failure modes, categories, and failure types. |
-| **Data Integration** | Merged and matched multiple datasets using **Power Query** to create a unified, analysis-ready dataset. |
-| **Output** | Produced a clean, consistent, and structured dataset to support RMA trend analysis and interactive dashboard reporting. |
+| Step | Description |
+|------|-------------|
+| **Data Source** | Developed a structured Microsoft Excel tracking file to consolidate firmware validation activities. Validation records were manually maintained based on ClickUp tasks, providing a centralized dataset for reporting and analysis. |
+| **Data Cleaning** | Used Power Query to correct data types, remove unnecessary columns, handle blank values, and standardize validation records for consistent reporting. |
+| **Data Transformation** | Unpivoted build-specific validation columns, extracted Build Stage and validation attributes, and reshaped the dataset into a normalized structure suitable for analysis. |
+| **Data Standardization** | Standardized validation status values, build stage names, firmware version references, and bug categories to ensure consistent classification and reporting across all validation records. |
+| **Data Integration** | Consolidated validation information across multiple Engineering Builds (EB) and Integration Builds (IB) into a unified, analysis-ready dataset that supports cross-build analysis and interactive reporting. |
+| **Output** | Produced a clean, structured, and analysis-ready dataset to support firmware validation monitoring, release readiness assessment, bug analysis, and interactive Power BI dashboard reporting. |
 
 
 ---
@@ -51,19 +50,20 @@ Developed an interactive Power BI dashboard to monitor firmware validation activ
 ## 5. Data Validation
 
 <div align="left">
-  
-**Objective:** Verify that the total number of RMA records in the dashboard matches the cleaned dataset.
 
-**Validation:** Compared the total RMA count from the cleaned Power Query output with the Pivot Table summary and dashboard KPI.
+**Objective:** Verify that the validation record counts displayed in the Power BI dashboard match the transformed firmware validation dataset.
 
-**Result:** All totals matched, confirming that no records were lost or duplicated during data preparation.
+**Validation:** Compared the validation record counts from the transformed Power Query dataset with the Power BI dashboard visualizations after applying identical filters for **Release Notes**, **EB/IB Stage** and **Dashboard Status**.
 
-**Steps:**
+**Result:** All validation record counts matched between the dashboard and the source dataset, confirming that the Power Query transformations accurately preserved the validation records and that the dashboard calculations correctly represent the underlying data.
 
-1. Apply dashboard filters.
-2. Verify dashboard result (**38 RMAs**).
-3. Apply the same filters to the source dataset.
-4. Confirm source record count = **38**.
+**Validation Steps**
+
+1. Apply the desired dashboard filters (e.g., Release Notes, EB/IB Stage, Dashboard Status).
+2. Verify the validation record count displayed in the Power BI dashboard.
+3. Apply the same filters to the transformed Excel dataset.
+4. Confirm that the filtered source record count matches the dashboard total.
+
 </div>
 
 <p align="center">
@@ -74,16 +74,14 @@ Developed an interactive Power BI dashboard to monitor firmware validation activ
 
 ## 6. Dashboard & Analysis
 
-| Chart | Question | Focus |
-|---|---|------|
-| **Field Quality RMA Rate** | What is the overall Return Material Authorization (RMA) rate in the field? | Overall field quality performance. |
-| **Manufacturing Cohort RMA Rate** | Which manufacturing cohorts (based on production period) have the highest and lowest RMA rates? | Compare product quality across manufacturing periods. |
-| **Month and Work Week Distribution of RMA's** | When do RMAs occur most frequently by month and work week? | Identify temporal patterns and recurring peaks in RMAs. |
-| **Cumulative Quarterly Performance Per Manufacturing Cohort (Accumulated RMA Count over Actual Delivered Units)** | How does each manufacturing cohort's cumulative RMA rate change over successive quarters? | Emphasizes the trend over time for each quarterly cohort. |
-| **Cumulative Manufacturing Cohort Heatmap** | Which manufacturing cohorts and time periods exhibit the highest cumulative RMA rates? | Quickly identify high-risk manufacturing periods. |
-| **Cumulative RMA Failure Rate by Manufacturing Cohort and Aging Interval** | How do failure rates evolve as products age for each manufacturing cohort? | Emphasizes which aging intervals contribute the most to cumulative failures. |
-| **Top 10 Failure Categories by Total Failures** | Which product categories contribute the most failures? | Highlights the modules or systems (e.g., Kneader, Press, Vertical Tray, Connectivity) responsible for the largest share of RMAs, helping prioritize reliability improvement efforts and engineering resources. |
-| **Top 10 Failure Modes by Total Failures** | What are the most common failure modes reported by customers? | Identifies the specific defects causing the highest number of failures, enabling targeted root cause investigations, corrective actions, and design improvements. |
+| Dashboard Visual | Question | Focus |
+|------------------|----------|-------|
+| **Overall Validation Status** | What is the overall status of firmware validation activities? | Summarizes the distribution of validation records across Passed, Failed, Pending, Hold, Blocked, Under Monitoring, and Not Applicable statuses to assess overall validation health. |
+| **Validation Progress by Build Stage** | How is validation progressing across Engineering Builds (EB) and Internal Builds (IB)? | Compares validation outcomes across build stages to identify stages requiring additional validation or issue resolution before release. |
+| **Validation Coverage by Firmware Version** | Which firmware versions have received the highest validation coverage? | Identifies firmware versions with the greatest number of validation activities, helping assess testing coverage across releases. |
+| **Outstanding Bug Categories** | What are the most common outstanding bug categories identified during validation? | Highlights recurring bug categories that require engineering attention and prioritization before firmware release. |
+| **Developer Filter** | How do validation records vary by developer? | Enables interactive analysis of validation activities associated with specific developers for focused investigation. |
+| **QA PIC Filter** | How do validation records vary by assigned QA engineer? | Enables interactive analysis of validation activities by QA engineer to support validation tracking and responsibility assignment. |
 
 ---
 
@@ -91,57 +89,39 @@ Developed an interactive Power BI dashboard to monitor firmware validation activ
 
 | Question | Dashboard Visual | Conclusion |
 |----------|------------------|------------|
-| **What is the overall Return Material Authorization (RMA) rate in the field?** | <img src="Graph/Field Quality RMA Graph.png" width="700"> | The reported field RMA rate stabilized at approximately **1–3%** while active units in the field (cumulative deliveries minus previous RMAs) continued to increase, indicating improved product reliability as the installed base grew. |
-| **Which manufacturing cohorts (based on production period) have the highest and lowest RMA rates?** | <img src="Graph/Manufacturing Cohort RMA Graph.png" width="700"> | Manufacturing cohort RMA rates generally decreased across newer shipment cohorts, with a temporary increase in **January 2026**. RMA rates from **March 2026 onward** may be understated due to limited Customer Support (CS) operations, which reduced RMA reporting. |
-| **When do RMAs occur most frequently by month and work week?** | <img src="Graph/Month and Work Week Distribution Dashboard.png" width="700"> | RMAs occurred most frequently between **June and December 2025**, with the highest volume recorded during **Work Week 51**, indicating that failures were concentrated in the latter half of 2025. |
-| **How does the cumulative RMA rate change as each quarterly manufacturing cohort ages?** | <img src="Graph/Cummulative Quarterly Performance Graph.png" width="700"> | The cumulative RMA rate increased as each quarterly manufacturing cohort aged, although the rate of increase gradually slowed over time, indicating that failures accumulated as products remained longer in the field. |
-| **Which manufacturing cohorts and time periods exhibit the highest cumulative RMA rates?** | <img src="Graph/Cumulative Manufacturing Cohort Graph.png" width="700"> | The **May and June 2025** manufacturing cohorts exhibited the highest cumulative RMA rates, reaching approximately **15% by July 2026**. In general, cumulative RMA rates increased with field age, with older cohorts consistently showing higher values than newer cohorts. |
-| **How do cumulative RMA rates vary across aging intervals for each manufacturing cohort?** | <img src="Graph/Cumulative RMA Failure Rate Graph.png"> | Cumulative RMA rates increased across successive aging intervals for all manufacturing cohorts. The highest cumulative failure rates were generally observed after **9–15 months** in the field, indicating that failures continued to accumulate as products aged. |
-| **Which product categories contribute the most failures?** | <img src="Graph/Top 10 Failure Categories Graph.png"> | The **Kicker Module** contributed the largest number of failures, followed by **Electrical** and **Kneader** issues. These categories accounted for most RMAs, making them the highest-priority areas for product reliability improvement. |
-| **What are the most common failure modes reported by customers?** | <img src="Graph/Top 10 Failure Modes Graph.png"> | **Not Powering On** and **Kicker Drive** were the most common failure modes, significantly exceeding all others. Prioritizing improvements in these failure modes would have the greatest impact on reducing overall RMA cases. |
+| **What is the overall status of firmware validation activities?** |<img src="Graph/Overall Validation Status.png" width="700"> | Most validation activities were completed successfully, with **Passed** representing the largest share of records. |
+| **How is validation progressing across Engineering Builds (EB) and Integration Builds (IB)?** | <img src="Graph/Validation Progress by Stage.png" width="700"> | Validation activities increased across successive build stages, indicating expanded testing as firmware progressed toward release. |
+| **Which firmware versions received the highest validation coverage?** | <img src="Graph/Validation Coverage by FW Version.png" width="700"> | Firmware **v1.43.0 OW (26 June)** received the highest validation coverage, primarily during the **2nd Integration Build (IB)**. The high number of validation records indicates that many previously executed test cases were revalidated on this build, strengthening regression testing and increasing confidence in firmware stability before release. |
+| **What are the most common outstanding bug categories identified during firmware validation?** | <img src="Graph/Outstanding Bug Categories.png" width="700"> | **QA Failed Bugs v1.43.0 (15 June Release)** recorded the highest number of bugs. Most issues were resolved during the **1st and 2nd Integration Builds (IBs)**, leaving only **two unresolved failed bugs**, indicating substantial progress in bug resolution before release. |
+| **How do validation activities vary by developer and QA engineer?** | <img src="Graph/Dev and QA PIC Filter.png" width="700"> | Interactive filtering showed that **Canh** recorded the highest number of passed validation tickets, suggesting a strong contribution to validation completion and regression verification. **Kevin** recorded the highest number of failed validation tickets, indicating greater involvement in identifying non-conformities and defects during firmware validation. |
 
 ---
 
 ## Interactive Analysis
 
-### January 2026 Cohort RMA Increase
+### Failed Validation Investigation
 
 **Dashboard Visual**
 
 <p align="center">
-  <img src="Graph/Interactive Analysis_January 2026 Cohort RMA Increase.png" width="1000">
+  <img src="Graph/Interactive Analysis.png" width="1000">
 </p>
 
 **Key Finding**
 
-Cross-filtering revealed that the increase in cumulative RMA rates for the **January 2026** manufacturing cohort began in **April 2026**, coinciding with a sharp increase in **Kicker Module** failures. Prior to April 2026, no Kicker Drive RMAs were recorded for this cohort, suggesting that this failure mode was the primary contributor to the observed increase in cumulative RMA rates.
-
----
-
-### Work Week 51 RMA Spike
-
-**Dashboard Visual**
-
-<p align="center">
-  <img src="Graph/Interactive Analysis_Week 51 RMA Spike.png" width="1000">
-</p>
-
-**Key Finding**
-
-The highest RMA volume occurred during **Work Week 51**. Interactive filtering showed that **Flour Tunnel Block** was the dominant failure mode for the earliest manufacturing cohorts during this period. However, this failure mode was not consistently observed in later cohorts, suggesting that it was a **cohort-specific issue** rather than a persistent product reliability trend.
+Cross-filtering revealed that several validation activities **passed during earlier Engineering Builds (EBs)** but **failed again in later Integration Builds (IBs)**, including the **2nd and 3rd IB**. This demonstrates that successful validation in early build stages does not guarantee continued stability as firmware evolves, highlighting the importance of comprehensive regression testing before firmware release.
 
 ---
 
 ## 8. Recommendations
 
 | Recommendation | Rationale |
-|---------------|-----------|
-| **Improve failure mode data quality by ensuring all RMAs are assigned accurate failure modes instead of administrative notes.** | A growing number of administrative records reduces the accuracy of failure trend analysis and root cause identification. |
-| **Prioritize corrective actions for Kicker Module, Electrical, and Kneader-related issues.** | These categories account for the highest number of reported failures and present the greatest opportunity to reduce overall RMAs. |
-| **Investigate the emergence of Kicker Module failures in the January 2026 manufacturing cohort.** | Interactive analysis identified the Kicker Module as the primary contributor to the increase in cumulative RMA rates beginning in April 2026. |
-| **Review the root cause of Flour Tunnel Block failures in the earliest manufacturing cohorts.** | Although not consistently observed in later cohorts, this failure mode was the primary contributor to the Work Week 51 RMA spike. |
-| **Continue monitoring cumulative RMA rates by manufacturing cohort.** | Cohort analysis enables early detection of reliability issues and helps measure the effectiveness of manufacturing improvements over time. |
-| **Validate lower RMA rates from March 2026 onward against Customer Support reporting capacity.** | Reduced Customer Support (CS) operations may have resulted in underreported RMAs, affecting the interpretation of reliability trends. |
+|----------------|-----------|
+| **Prioritize resolution of recurring bug categories before firmware release.** | A small number of bug categories account for most outstanding validation issues and should be prioritized to improve firmware quality. |
+| **Continue comprehensive regression testing across successive Engineering Builds (EBs) and Integration Builds (IBs).** | Some validation activities passed in earlier EBs but failed again in later IBs, demonstrating that issues can reoccur as firmware evolves. |
+| **Maintain high validation coverage for release candidate firmware versions.** | Extensive retesting of firmware **v1.43.0 OW (26 June)** strengthened regression coverage and increased confidence in release readiness. |
+| **Resolve outstanding validation statuses before firmware release.** | Failed, Pending, Hold, and Blocked validation records should be reviewed and resolved or formally assessed to reduce release risk. |
+| **Use developer and QA ownership analysis to balance validation workload and accelerate issue resolution.** | Interactive filtering by **Developer** and **QA PIC** improves visibility of validation ownership, supporting more effective assignment of verification and debugging activities. |
 
 ---
 
@@ -149,10 +129,12 @@ The highest RMA volume occurred during **Work Week 51**. Interactive filtering s
 
 | Skill Area | Tools / Techniques |
 |------------|--------------------|
-| **Data Cleaning** | Power Query, Excel Formulas |
-| **Data Transformation** | Power Query M, Custom Transformations, Text Extraction |
-| **Data Integration** | Merge Queries, Lookup Table Matching, Query Joins |
-| **Data Standardization** | Failure Mapping, Spelling Correction, Data Mapping |
-| **Data Validation** | Source-to-Dashboard Reconciliation, Pivot Table Validation, Cross-Check of Calculated Metrics, Dashboard Consistency Verification |
-| **Data Analysis** | Failure Frequency Analysis, Top N Analysis, RMA Rate Analysis, Manufacturing Cohort Analysis, Aging Failure Analysis, Cumulative Failure Rate Analysis, Monthly Trend Analysis, Product Lifecycle Analysis, Comparative Performance Analysis, Interactive Analysis |
-| **Data Visualization** | Interactive Dashboard, Pivot Charts, Combination Charts, Heatmaps, Slicers, Conditional Formatting |
+| **Data Collection** | Microsoft Excel, ClickUp Data Tracking |
+| **Data Cleaning** | Power Query, Data Type Correction, Handling Missing Values |
+| **Data Transformation** | Power Query M, Unpivot Columns, Pivot Columns, Conditional Columns, Custom Transformations |
+| **Data Integration** | Data Consolidation, EB & IB Normalization |
+| **Data Standardization** | Validation Status Standardization, Build Stage Classification, Bug Category Standardization |
+| **Data Modeling** | DAX Calculated Columns, DAX Measures, Conditional Logic |
+| **Data Validation** | Source-to-Dashboard Reconciliation, Record Count Verification, Dashboard Consistency Verification |
+| **Data Analysis** | Validation Status Analysis, Build Stage Analysis, Firmware Version Analysis, Bug Category Analysis, Interactive Analysis |
+| **Data Visualization** | Power BI Dashboard, KPI Cards, Stacked Column Charts, Clustered Bar Charts, Slicers, Cross-filtering |
