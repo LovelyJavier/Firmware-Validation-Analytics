@@ -18,7 +18,7 @@ Developed an interactive Power BI dashboard to monitor firmware validation activ
 
 ---
 
-## 3. Business Questions
+## 3. Questions
 
 <div align="left">
   
